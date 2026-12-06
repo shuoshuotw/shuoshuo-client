@@ -86,7 +86,7 @@ export default function TermsPage() {
           </li>
           <li>不得用 API 規避處分，或以自動化方式大量寫入。</li>
           <li>
-            API 的變更會記錄在<a href={`${DOCS_URL}/changelog`}>版本紀錄</a>。
+            API 的變更會記錄在<a href={`${DOCS_URL}/changelogs`}>版本紀錄</a>。
           </li>
         </ul>
 
