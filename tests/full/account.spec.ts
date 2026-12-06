@@ -91,11 +91,11 @@ test("E2E-04: comment, page, edit, pin, delete", async ({ page }) => {
   const author = await newUser();
   await signIn(page, author);
   const { id } = await submitQuote(page);
-  const token = await coreToken(author);
 
-  // 21 comments: one more than a page
+  // 21 comments: one more than a page. One person may write 10 a minute (RL-CONTENT), so three people write them
+  const tokens = await Promise.all([newUser(), newUser(), newUser()].map(async (user) => coreToken(await user)));
   for (let index = 0; index < 21; index += 1) {
-    const { status } = await coreCall(`/v1/quotes/${id}/comments`, { method: "POST", token, body: { content: `既有留言 ${index}` } });
+    const { status } = await coreCall(`/v1/quotes/${id}/comments`, { method: "POST", token: tokens[index % 3], body: { content: `既有留言 ${index}` } });
     expect(status).toBe(201);
   }
 
