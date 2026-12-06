@@ -1,9 +1,8 @@
-import { BookOpen, FileText, Flame, type LucideIcon, PenLine, Quote, Rocket, Shield } from "lucide-react";
+import { BookBookmark, FileBadge, FileText, Flame, type LucideIcon, PenLine, Quote, Rocket, KeyRound, Mail } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import { DOCS_URL } from "@/lib/docs";
-import { GitHubIcon } from "./brand-icons";
-import { Logo } from "./logo";
+import { Logo, MailSend } from "./logo";
 
 /** A page's title with its icon at the title's own size, and an optional line under it. */
 export function PageHead({ icon: Icon, title, children }: { icon: LucideIcon; title: ReactNode; children?: ReactNode }) {
@@ -32,26 +31,27 @@ type FooterLink = { href: string; label: string; icon: ComponentType<{ size?: nu
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
-    title: "瀏覽",
+    title: "瀏覽更多",
     links: [
-      { href: "/quotes", label: "說說", icon: Quote },
+      { href: "/quotes", label: "所有說說", icon: Quote },
       { href: "/trending", label: "近期熱門", icon: Flame },
-      { href: "/submit", label: "提交", icon: PenLine },
+      { href: "/submit", label: "提交一句？", icon: PenLine },
     ],
   },
   {
     title: "開發者",
     links: [
-      { href: DOCS_URL, label: "API 文件", icon: BookOpen, external: true },
-      { href: `${DOCS_URL}/quickstart`, label: "快速上手", icon: Rocket, external: true },
-      { href: "https://github.com/shuoshuotw", label: "GitHub", icon: GitHubIcon, external: true },
+      { href: DOCS_URL, label: "API 文件", icon: BookBookmark, external: true },
+      { href: `${DOCS_URL}/quickstart`, label: "快速開始", icon: Rocket, external: true },
+      { href: "/me/api-keys", label: "取得 API Key", icon:KeyRound },
     ],
   },
   {
-    title: "條款",
+    title: "支援",
     links: [
       { href: "/terms", label: "服務條款", icon: FileText },
-      { href: "/privacy", label: "隱私權", icon: Shield },
+      { href: "/privacy", label: "隱私權政策", icon: FileBadge },
+      { href: "mailto:contact@shuoshuotw.xyz", label: "聯繫我們", icon:MailSend, external: true },
     ],
   },
 ];
